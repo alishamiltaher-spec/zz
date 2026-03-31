@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>معجم أبو يوسف</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0a0f;--card:#111118;--card2:#16161f;--border:#252535;
+  --gold:#d4a843;--gold2:#f0c860;--text:#e8e8f0;
+  --green:#3db87a;--red:#e05060;--blue:#4a7fe0;
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;padding-bottom:90px}
+.screen.active{display:block}
+
+/* ── BOTTOM NAV ── */
+.nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:#0d0d14;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;z-index:99}
+.nv{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 12px;border:none;background:transparent;cursor:pointer;min-width:56px}
+.nv span:first-child{font-size:22px}
+.nv span:last-child{font-size:11px;color:#505068;font-family:'Tajawal',sans-serif;font-weight:500}
+.nv.on span:last-child{color:var(--gold)}
+
+/* ── HOME ── */
+.home-top{padding:52px 20px 24px;text-align:center}
+.logo{font-size:32px;font-weight:900;color:white;line-height:1.3;margin-bottom:6px}
+.logo span{color:var(--gold)}
+.tagline{font-size:13px;color:#505068;margin-bottom:24px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+
+.tile{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px 12px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  cursor:pointer;text-align:center;
+  transition:transform .15s;
+  position:relative;overflow:hidden;
+}
+.tile::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0}
+.tile:active{transform:scale(.96)}
+
+/* each tile color */
+.t1{border-color:rgba(212,168,67,.25)} .t1::after{background:linear-gradient(90deg,#d4a843,#f0c860)}
+.t2{border-color:rgba(61,184,122,.25)} .t2::after{background:linear-gradient(90deg,#3db87a,#6ee8a8)}
+.t3{border-color:rgba(160,100,240,.25)} .t3::after{background:linear-gradient(90deg,#a064f0,#cc99ff)}
+.t4{border-color:rgba(74,127,224,.25)} .t4::after{background:linear-gradient(90deg,#4a7fe0,#7ab0ff)}
+.t5{border-color:rgba(224,144,60,.25)} .t5::after{background:linear-gradient(90deg,#e0903c,#ffbb70)}
+.t6{border-color:rgba(224,80,96,.25)}  .t6::after{background:linear-gradient(90deg,#e05060,#ff8888)}
+.t7{border-color:rgba(60,200,160,.25)} .t7::after{background:linear-gradient(90deg,#3cc8a0,#70e8c8)}
+.t8{border-color:rgba(200,160,80,.25)} .t8::after{background:linear-gradient(90deg,#c8a050,#e8cc80)}
+.t9{border-color:rgba(100,160,220,.25)} .t9::after{background:linear-gradient(90deg,#64a0dc,#90ccff)}
+.tq{border-color:rgba(240,80,150,.25);background:rgba(240,80,150,.03)} .tq::after{background:linear-gradient(90deg,#f050a0,#ff88cc)}
+
+.tile-icon{font-size:42px;line-height:1}
+.tile-name{font-size:16px;font-weight:800;color:white}
+.tile-sub{font-size:11px;color:#484860}
+
+/* ── TOPIC SCREEN ── */
+.topic-head{display:flex;align-items:center;gap:12px;padding:52px 18px 20px}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.back:active{transform:scale(.92)}
+.topic-head-info{}
+.topic-head-title{font-size:21px;font-weight:800;color:white}
+.topic-head-sub{font-size:12px;color:#505068;margin-top:2px}
+
+.cards{padding:0 14px;display:flex;flex-direction:column;gap:10px}
+
+/* each content card */
+.content-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px 18px;
+  animation:up .28s ease both;
+}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.content-card:nth-child(2){animation-delay:.04s}
+.content-card:nth-child(3){animation-delay:.08s}
+.content-card:nth-child(4){animation-delay:.12s}
+.content-card:nth-child(5){animation-delay:.16s}
+.content-card:nth-child(6){animation-delay:.20s}
+.content-card:nth-child(7){animation-delay:.24s}
+.content-card:nth-child(8){animation-delay:.28s}
+.content-card:nth-child(9){animation-delay:.32s}
+.content-card:nth-child(10){animation-delay:.36s}
+.content-card:nth-child(11){animation-delay:.40s}
+
+.lesson-pill{
+  display:inline-block;
+  background:rgba(212,168,67,.12);
+  border:1px solid rgba(212,168,67,.22);
+  border-radius:100px;
+  padding:3px 12px;
+  font-size:11px;color:var(--gold);font-weight:700;
+  margin-bottom:12px;
+}
+.verse{font-family:'Amiri',serif;font-size:17px;color:#f5df90;line-height:2;display:block;margin-bottom:6px}
+.ref{font-size:11px;color:var(--gold);opacity:.65;margin-bottom:10px;display:block}
+.body-text{font-size:14px;line-height:1.85;color:#b8b8d0}
+
+/* ── QUIZ ── */
+.quiz-head{display:flex;align-items:center;gap:12px;padding:52px 18px 20px}
+.quiz-wrap{padding:0 14px}
+.setup-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.setup-h{font-size:18px;font-weight:800;color:white;margin-bottom:20px;text-align:center}
+.frow{margin-bottom:14px}
+.frow label{display:block;font-size:12px;color:#606080;margin-bottom:6px;font-weight:700;letter-spacing:.5px}
+.frow select{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Tajawal',sans-serif;font-size:14px;outline:none}
+.btn-go{width:100%;padding:15px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080808;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:900;cursor:pointer;margin-top:6px}
+.btn-go:active{transform:scale(.98)}
+
+/* quiz question */
+.prog-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.prog-lbl{font-size:12px;color:#505068}
+.prog-pts{font-size:12px;color:var(--gold);font-weight:700}
+.prog-bar{height:5px;background:var(--border);border-radius:5px;overflow:hidden;margin-bottom:18px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:5px;transition:width .45s ease}
+.qtag{display:inline-block;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.2);border-radius:100px;padding:3px 12px;font-size:11px;color:var(--gold);font-weight:700;margin-bottom:12px}
+.qbox{background:var(--card);border-radius:14px;border-right:3px solid var(--gold);border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-left:1px solid var(--border);padding:18px;font-size:15px;font-weight:600;color:white;line-height:1.7;margin-bottom:14px}
+.opts{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.opt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:14px;color:var(--text)}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt.ok{border-color:var(--green);background:rgba(61,184,122,.1);color:white}
+.opt.no{border-color:var(--red);background:rgba(224,80,96,.08);color:var(--red)}
+.ol{width:28px;height:28px;border-radius:7px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.opt.ok .ol{background:var(--green);color:white}
+.opt.no .ol{background:var(--red);color:white}
+.expbox{background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.18);border-radius:12px;padding:14px;font-size:13px;color:#d8c888;line-height:1.75;margin-bottom:14px;animation:up .22s ease}
+.btn-nx{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080808;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:900;cursor:pointer}
+.btn-nx:active{transform:scale(.98)}
+
+/* results */
+.rswrap{padding:28px 14px;text-align:center;animation:up .3s ease}
+.rsring{width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(212,168,67,.04);position:relative}
+.rsring::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(212,168,67,.14)}
+.rspct{font-size:36px;font-weight:900;color:var(--gold);line-height:1}
+.rsof{font-size:12px;color:#505068;margin-top:2px}
+.rsgrade{font-family:'Amiri',serif;font-size:24px;color:white;margin-bottom:6px}
+.rsmsg{font-size:13px;color:#505068;line-height:1.6;margin-bottom:20px}
+.rsrow{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
+.rsbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;min-width:80px}
+.rsn{font-size:22px;font-weight:900}
+.rsl{font-size:11px;color:#505068;margin-top:2px}
+.cg{color:var(--green)}.cr{color:var(--red)}.cb{color:var(--blue)}
+.rsbts{display:flex;flex-direction:column;gap:8px}
+.btn-out{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.btn-out:active{border-color:var(--gold);color:var(--gold)}
+
+/* search */
+.sh{padding:52px 18px 16px}
+.stitle{font-size:20px;font-weight:800;color:white;margin-bottom:14px}
+.sinput-w{position:relative}
+.sinput{width:100%;padding:13px 42px 13px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:'Tajawal',sans-serif;font-size:15px;outline:none}
+.sinput:focus{border-color:rgba(212,168,67,.4)}
+.sico{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:17px;color:#505068;pointer-events:none}
+.sres{padding:14px;display:flex;flex-direction:column;gap:9px}
+.sitem{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 15px;cursor:pointer}
+.sitem:active{border-color:rgba(212,168,67,.4)}
+.si-title{font-size:13px;font-weight:700;color:white;margin-bottom:4px}
+.si-text{font-size:12px;color:#505068;line-height:1.5}
+.si-tag{display:inline-block;margin-top:6px;background:rgba(212,168,67,.1);border-radius:100px;padding:2px 10px;font-size:11px;color:var(--gold)}
+.empty{text-align:center;padding:36px 20px;color:#404058;font-size:14px}
+
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--border)}
+</style>
+</head>
+<body>
+
+<!-- ░░ HOME ░░ -->
+<div id="s-home" class="screen active">
+  <div class="home-top">
+    <div class="logo">معجم <span>أبو يوسف</span></div>
+    <div class="tagline">اختر موضوعاً لتصفح دروسه</div>
+  </div>
+  <div class="grid">
+    <div class="tile t1" onclick="open_topic('quran')">
+      <div class="tile-icon">📖</div>
+      <div class="tile-name">القرآن الكريم</div>
+      <div class="tile-sub">١١ آية من آل عمران</div>
+    </div>
+    <div class="tile t2" onclick="open_topic('fiqh')">
+      <div class="tile-icon">🕌</div>
+      <div class="tile-name">الفقه</div>
+      <div class="tile-sub">١١ مسألة فقهية</div>
+    </div>
+    <div class="tile t3" onclick="open_topic('nahj')">
+      <div class="tile-icon">✨</div>
+      <div class="tile-name">نهج البلاغة</div>
+      <div class="tile-sub">١١ حكمة للإمام علي ع</div>
+    </div>
+    <div class="tile t4" onclick="open_topic('computer')">
+      <div class="tile-icon">💻</div>
+      <div class="tile-name">الحاسوب</div>
+      <div class="tile-sub">١١ درس تقني</div>
+    </div>
+    <div class="tile t5" onclick="open_topic('phone')">
+      <div class="tile-icon">📱</div>
+      <div class="tile-name">الهاتف</div>
+      <div class="tile-sub">١١ درس عن الأندرويد</div>
+    </div>
+    <div class="tile t6" onclick="open_topic('politics')">
+      <div class="tile-icon">🏛️</div>
+      <div class="tile-name">السياسة</div>
+      <div class="tile-sub">١١ مفهوم سياسي</div>
+    </div>
+    <div class="tile t7" onclick="open_topic('economy')">
+      <div class="tile-icon">💰</div>
+      <div class="tile-name">الاقتصاد</div>
+      <div class="tile-sub">١١ مفهوم اقتصادي</div>
+    </div>
+    <div class="tile t8" onclick="open_topic('proverb')">
+      <div class="tile-icon">🌾</div>
+      <div class="tile-name">الأمثال الشعبية</div>
+      <div class="tile-sub">١١ مثل وتفسيره</div>
+    </div>
+    <div class="tile t9" onclick="open_topic('terms')">
+      <div class="tile-icon">🔤</div>
+      <div class="tile-name">المصطلحات</div>
+      <div class="tile-sub">١١ مصطلح تقني</div>
+    </div>
+    <div class="tile tq" onclick="go_quiz()">
+      <div class="tile-icon">🎯</div>
+      <div class="tile-name">الاختبار</div>
+      <div class="tile-sub">اختبر معلوماتك</div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ TOPIC ░░ -->
+<div id="s-topic" class="screen">
+  <div class="topic-head">
+    <button class="back" onclick="go_home()">◄</button>
+    <div class="topic-head-info">
+      <div class="topic-head-title" id="t-title"></div>
+      <div class="topic-head-sub" id="t-sub"></div>
+    </div>
+  </div>
+  <div class="cards" id="t-cards"></div>
+</div>
+
+<!-- ░░ QUIZ ░░ -->
+<div id="s-quiz" class="screen">
+  <div class="quiz-head">
+    <button class="back" onclick="go_home()">◄</button>
+    <div><div class="topic-head-title">الاختبار</div><div class="topic-head-sub">اختبر معلوماتك</div></div>
+  </div>
+  <div class="quiz-wrap" id="qwrap"></div>
+</div>
+
+<!-- ░░ SEARCH ░░ -->
+<div id="s-search" class="screen">
+  <div class="sh">
+    <div class="stitle">البحث</div>
+    <div class="sinput-w">
+      <input class="sinput" type="text" placeholder="ابحث في جميع المواضيع..." oninput="do_search(this.value)">
+      <span class="sico">🔍</span>
+    </div>
+  </div>
+  <div class="sres" id="sres"><div class="empty">اكتب كلمة للبحث</div></div>
+</div>
+
+<!-- ░░ NAV ░░ -->
+<nav class="nav">
+  <button class="nv on" id="nv-home"    onclick="sw('home')">   <span>🏠</span><span>الرئيسية</span></button>
+  <button class="nv"    id="nv-quran"   onclick="open_topic('quran');set_nv('quran')">  <span>📖</span><span>القرآن</span></button>
+  <button class="nv"    id="nv-fiqh"    onclick="open_topic('fiqh');set_nv('fiqh')">   <span>🕌</span><span>الفقه</span></button>
+  <button class="nv"    id="nv-quiz"    onclick="go_quiz()">    <span>🎯</span><span>الاختبار</span></button>
+  <button class="nv"    id="nv-search"  onclick="sw('search')"> <span>🔍</span><span>بحث</span></button>
+</nav>
+
+<script>
+// ══════════════════════════════════
+// ALL DATA — each topic = its entries ONLY
+// ══════════════════════════════════
+const TOPICS = {
+
+  quran: {
+    name:"القرآن الكريم", icon:"📖",
+    data:[
+      {l:16, verse:"الَّذِينَ يَقُولُونَ رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ", ref:"آل عمران: ١٦", text:"وصف لحال المتقين؛ اعتراف بالإيمان، وطلب المغفرة، والخوف من النار. هذا هو «أدب الدعاء» الأساسي."},
+      {l:17, verse:"الصَّابِرِينَ وَالصَّادِقِينَ وَالْقَانِتِينَ وَالْمُنفِقِينَ وَالْمُسْتَغْفِرِينَ بِالْأَسْحَارِ", ref:"آل عمران: ١٧", text:"خمس صفات لأهل الجنة: الصبر، الصدق، الطاعة الدائمة، الكرم، والاستغفار وقت الفجر."},
+      {l:18, verse:"شَهِدَ اللَّهُ أَنَّهُ لَا إِلَهَ إِلَّا هُوَ وَالْمَلَائِكَةُ وَأُولُو الْعِلْمِ قَائِمًا بِالْقِسْطِ", ref:"آل عمران: ١٨", text:"أعظم شهادة في الكون — شهادة الله لنفسه بالوحدانية. ورفع شأن العلماء بقرن شهادتهم بشهادة الله والملائكة."},
+      {l:19, verse:"إِنَّ الدِّينَ عِندَ اللَّهِ الْإِسْلَامُ ۗ وَمَا اخْتَلَفَ الَّذِينَ أُوتُوا الْكِتَابَ إِلَّا مِن بَعْدِ مَا جَاءَهُمُ الْعِلْمُ بَغْيًا", ref:"آل عمران: ١٩", text:"الدين المقبول عند الله هو الإسلام. والاختلافات بين أهل الكتاب جاءت من الحسد والبغي لا من الجهل."},
+      {l:20, verse:"فَإِنْ حَاجُّوكَ فَقُلْ أَسْلَمْتُ وَجْهِيَ لِلَّهِ وَمَنِ اتَّبَعَنِ", ref:"آل عمران: ٢٠", text:"عند الجدال العقيم لا تستمر بالنقاش، بل أعلن تمسكك بالإسلام وفوّض الأمر لله وحده."},
+      {l:21, verse:"إِنَّ الَّذِينَ يَكْفُرُونَ بِآيَاتِ اللَّهِ وَيَقْتُلُونَ النَّبِيِّينَ بِغَيْرِ حَقٍّ", ref:"آل عمران: ٢١", text:"تحذير شديد لمن يواجه الحق بالعنف. طريق الحق دائماً محفوف بالتحديات، وله عذاب أليم."},
+      {l:22, verse:"أُولَٰئِكَ الَّذِينَ حَبِطَتْ أَعْمَالُهُمْ فِي الدُّنْيَا وَالْآخِرَةِ وَمَا لَهُم مِّن نَّاصِرِينَ", ref:"آل عمران: ٢٢", text:"نتيجة الكفر والظلم: ضياع كل الأعمال في الدنيا والآخرة، ولا ناصر لهم يوم القيامة."},
+      {l:23, verse:"أَلَمْ تَرَ إِلَى الَّذِينَ أُوتُوا نَصِيبًا مِّنَ الْكِتَابِ يُدْعَوْنَ إِلَىٰ كِتَابِ اللَّهِ لِيَحْكُمَ بَيْنَهُمْ", ref:"آل عمران: ٢٣", text:"ذم لمن يترك تحكيم كتاب الله ويتبع هواه. الدليل الشرعي هو الأساس، لا العاطفة والهوى."},
+      {l:24, verse:"ذَٰلِكَ بِأَنَّهُمْ قَالُوا لَن تَمَسَّنَا النَّارُ إِلَّا أَيَّامًا مَّعْدُودَاتٍ", ref:"آل عمران: ٢٤", text:"التحذير من الغرور الديني؛ من يظن أنه ناجٍ مهما فعل. الحساب عند الله عادل ولا يحابي أحداً."},
+      {l:25, verse:"فَكَيْفَ إِذَا جَمَعْنَاهُمْ لِيَوْمٍ لَّا رَيْبَ فِيهِ وَوُفِّيَتْ كُلُّ نَفْسٍ مَّا كَسَبَتْ وَهُمْ لَا يُظْلَمُونَ", ref:"آل عمران: ٢٥", text:"يوم الحساب: كل نفس تأخذ ما عملت بالتمام والكمال — لا زيادة ولا نقصان."},
+      {l:30, verse:"يَوْمَ تَجِدُ كُلُّ نَفْسٍ مَّا عَمِلَتْ مِنْ خَيْرٍ مُّحْضَرًا", ref:"آل عمران: ٣٠", text:"كل عملك — خيره وشره — ستجده مجسماً أمامك. فاعمل اليوم لليوم الذي يسرك فيه ما ترى."},
+    ]
+  },
+
+  fiqh: {
+    name:"الفقه", icon:"🕌",
+    data:[
+      {l:16, text:"أحكام الأواني: يحرم استعمال أواني الذهب والفضة في الأكل والشرب. والأحوط لزوماً عدم استعمالها في الوضوء والتطهير أيضاً."},
+      {l:17, text:"أسباب غسل الجنابة: (١) خروج المني. (٢) الجماع ولو بدون خروج مني. بدون الغسل لا تصح الصلاة ولا الصوم."},
+      {l:18, text:"غسل الجنابة الترتيبي: أولاً — الرأس والرقبة. ثانياً — الجانب الأيمن. ثالثاً — الجانب الأيسر. والأحوط غسل العورة مع الجانبين."},
+      {l:19, text:"الغسل الارتماسي: تغطية تمام البدن بالماء دفعة واحدة بنية الغسل. يشترط طهارة البدن قبل الارتماس على الأحوط."},
+      {l:20, text:"الاستحاضة: دم يخرج من المرأة غير دم الحيض والنفاس. لها ثلاثة أنواع بحسب كمية الدم: صغرى، متوسطة، كبرى — ولكل حكمها."},
+      {l:21, text:"أحكام التخلي: يجب ستر العورة عن الناظر المحترم. يحرم استقبال القبلة أو استدبارها بمقاديم البدن أثناء التخلي."},
+      {l:22, text:"الوضوء — الغسل: (١) غسل الوجه من قصاص الشعر إلى الذقن. (٢) غسل اليد اليمنى من المرفق إلى أطراف الأصابع. (٣) غسل اليد اليسرى كذلك."},
+      {l:23, text:"الوضوء — المسح: (١) مسح مقدم الرأس ببلة اليد اليمنى. (٢) مسح القدم اليمنى من رؤوس الأصابع إلى الكعب. (٣) مسح القدم اليسرى. يشترط جفاف مكان المسح."},
+      {l:24, text:"شرائط الوضوء: الماء يجب أن يكون طاهراً، مطلقاً، مباحاً. ويجب إزالة كل حائل كالصبغ أو المناكير يمنع وصول الماء مباشرة للجلد."},
+      {l:25, text:"نواقض الوضوء: يبطل الوضوء بـ: البول، الغائط، الريح، النوم الغالب على السمع والبصر، الجنون، الإغماء."},
+      {l:30, text:"خاتمة الطهارة: الصلاة عمود الدين والطهارة مفتاحها. الإخلال بواجبات الطهارة عمداً يُبطل الصلاة. تعلّم الطهارة أساس كل عبادة."},
+    ]
+  },
+
+  nahj: {
+    name:"نهج البلاغة", icon:"✨",
+    data:[
+      {l:16, text:"الحكمة ١٦: «تَذِلُّ الأمور للمقادير، حتى يكون الحتف في التدبير». أحياناً يخطط الإنسان كل شيء لكن القدر يجري بعكسه — ليعلم أن التدبير الحقيقي بيد الله وحده."},
+      {l:17, text:"الحكمة ١٧: سُئل الإمام عن حكم تغيير الشيب. أجاب: الحكم كان مرتبطاً بظرف زماني معين. الآن لكل امرئ أن يختار. درس: بعض الأحكام تتغير بتغير الظروف."},
+      {l:18, text:"الحكمة ١٨: «ما لابن آدم والفخر؟ وأوله نطفة، وآخره جيفة، ولا يرزق نفسه، ولا يدفع حتفه». تذكّر أصلك وضعفك وستجد التواضع طبيعياً."},
+      {l:19, text:"الحكمة ١٩: «من طلب شيئاً ناله أو بعضه». قاعدة ذهبية في الحياة: السعي الصادق لا يذهب هباءً — إما تصل للهدف كاملاً أو تنال منه شيئاً."},
+      {l:20, text:"الحكمة ٢٠: «لا خير في صمت عن الحكم، كما لا خير في قول بالجهل». الصمت عن قول الحق خطأ، والكلام بدون علم خطأ. الصواب: تحدث بعلم."},
+      {l:21, text:"الحكمة ٢١: «الفرصة تمر مر السحاب فانتهزوا فرص الخير». الخوف الزائد يُضيّع الفرص، والخجل الزائد يُضيّع الحقوق. كن سريع القرار في فرص الخير."},
+      {l:22, text:"الحكمة ٢٢: «لنا حق، فإن أُعطيناه وإلا ركبنا أعجاز الإبل وإن طال السُّرى». الإصرار على الحق واجب حتى لو جاء بعد رحلة طويلة مُضنية."},
+      {l:23, text:"الحكمة ٢٣: «من أبطأ به عمله لم يسرع به نسبه». يقدمك عملك وإنجازك لا اسم عائلتك أو عشيرتك. الميزان هو الفعل."},
+      {l:24, text:"الحكمة ٢٤: «من كفارات الذنوب العظام إغاثة الملهوف والتنفيس عن المكروب». تريد أن يغفر الله لك ذنباً كبيراً؟ ساعد محتاجاً أو فرّج هم مهموم."},
+      {l:25, text:"الحكمة ٢٥: «إذا رأيت ربك يتابع عليك نعمه وأنت تعصيه فاحذره». تزايد النعم مع استمرار المعصية قد يكون استدراجاً — فاحذر الاغترار بالنعم."},
+      {l:30, text:"الحكمة ٣٠: «الحذر الحذر! فوالله لقد ستر حتى كأنه قد غفر». لا تغتر بستر الله على معاصيك — الستر ليس رضا، بل فرصة ممنوحة للتوبة."},
+    ]
+  },
+
+  computer: {
+    name:"الحاسوب", icon:"💻",
+    data:[
+      {l:16, text:"برامج التعريفات (Drivers): تُعرّف الويندوز على قطع الحاسبة كالصوت والشاشة والطابعة. بدونها لا تشتغل القطع بكفاءة أو لا تشتغل أصلاً."},
+      {l:17, text:"ضغط الملفات (WinRAR / ZIP): يُقلّل حجم الملفات الكبيرة لإرسالها بالإيميل أو الواتساب. الصيغتان الشائعتان: ZIP و RAR."},
+      {l:18, text:"الاختصارات الأساسية: Ctrl+C نسخ — Ctrl+V لصق — Ctrl+Z تراجع — Ctrl+S حفظ — Alt+Tab تنقل بين البرامج. تعلّمها يوفر وقتاً هائلاً."},
+      {l:19, text:"سلة المحذوفات (Recycle Bin): الملف المحذوف بالطريقة العادية يذهب للسلة ويمكن استرجاعه. Shift+Delete يحذفه نهائياً بدون رجعة."},
+      {l:20, text:"حزمة الأوفيس (Microsoft Office): Word للكتابة والتقارير — Excel للجداول والحسابات — PowerPoint للعروض التقديمية. الأساس لكل موظف."},
+      {l:21, text:"لوحة التحكم (Control Panel): هي «غرفة القيادة» — تُستخدم لحذف البرامج وإضافة الطابعة وضبط الوقت وتغيير لغة الكيبورد وغيرها."},
+      {l:22, text:"تخزين الملفات: لا تخزّن شغلك على سطح المكتب (Desktop). إذا أُعيد تثبيت الويندوز ضاعت الملفات. اخزن دائماً في القرص D أو E."},
+      {l:23, text:"اختصارات احترافية: Win+D لعرض سطح المكتب فوراً — Win+L لقفل الحاسبة — Win+E لفتح مستكشف الملفات. أسرع من الضغط بالماوس."},
+      {l:24, text:"الصيانة الدورية: أداة Disk Cleanup المدمجة في الويندوز تمسح الملفات المؤقتة الزائدة التي تستهلك مساحة وتُبطّئ الحاسبة بمرور الوقت."},
+      {l:25, text:"معاينة الطباعة (Print Preview): قبل أي طباعة تحقق من حجم الورق A4 والهوامش. يوفر عليك الورق ويمنع خروج الكتابة مقصوصة."},
+      {l:30, text:"خلاصة: أنت الآن تملك أساسيات الحاسوب — المكونات، الويندوز، الأوفيس، الإنترنت، والأمان. هذا يكفيك لإدارة أي عمل إداري بكفاءة."},
+    ]
+  },
+
+  phone: {
+    name:"الهاتف", icon:"📱",
+    data:[
+      {l:16, text:"دقة الشاشة (Resolution): تُقاس بالبكسل — مثل Full HD أو 4K. كلما زاد عدد البكسلات كانت الصورة أوضح والكتابة أكثر راحة للعين."},
+      {l:17, text:"معدل التحديث (Refresh Rate): يُقاس بالهيرتز — 60Hz أو 90Hz أو 120Hz. كلما زاد كانت الحركة على الشاشة أكثر سلاسة ووضوحاً."},
+      {l:18, text:"تطبيقات Launcher: تغيّر شكل الواجهة الرئيسية للموبايل والأيقونات والترتيب تماماً — كأنك اشتريت موبايل جديد بدون شراء جديد."},
+      {l:19, text:"التطبيقات في الخلفية: تطبيقات تظل تشتغل سراً وتستهلك البطارية والإنترنت. أغلقها من الإعدادات (Force Stop) للحفاظ على موارد الجهاز."},
+      {l:20, text:"النسخ الاحتياطي (Backup): فعّل النسخ في الواتساب والصور والجهات. إذا ضاع أو تعطل الموبايل يرجع كل شيء في دقائق."},
+      {l:21, text:"إدارة البطارية: من الإعدادات > البطارية اعرف أكثر تطبيق يستهلك. غالباً يوتيوب أو فيسبوك. وضع توفير الطاقة يزيد عمر الشحن."},
+      {l:22, text:"تطبيقات تنظيف الرام والتبريد: أغلبها وهم ودعاية فارغة. الموبايل الحديث يدير نفسه بشكل تلقائي. تثبيتها يُبطّئ الجهاز فعلاً."},
+      {l:23, text:"تحديث التطبيقات: حدّث تطبيقاتك بانتظام من متجر البلاي. التحديثات ليست ميزات جديدة فقط — هي سد ثغرات أمنية يستغلها الهكرز."},
+      {l:24, text:"قفل الشاشة: استخدم بصمة الإصبع أو PIN طويل صعب. تجنب الأنماط البسيطة. موبايلك يحتوي محفظتك وأسرارك وصورك كلها."},
+      {l:25, text:"الوضع الليلي (Dark Mode): يريح عيناك في الظلام، ويوفر ما يصل لـ 30% من شحن البطارية على أجهزة OLED و AMOLED. فعّله الآن."},
+      {l:30, text:"خلاصة: الموبايل ليس أداة تسلية فقط. بالتنظيم والحماية والنسخ الاحتياطي صار مكتباً متنقلاً كاملاً في جيبك. استخدمه بذكاء."},
+    ]
+  },
+
+  politics: {
+    name:"السياسة", icon:"🏛️",
+    data:[
+      {l:16, text:"الأرستقراطية: نظام تكون فيه السلطة بيد طبقة معينة — الأغنياء أو أصحاب النفوذ القديم — بدلاً من أن تكون بيد عامة الشعب."},
+      {l:17, text:"الراديكالية: وصف للحركات التي تطالب بتغيير جذري كامل للنظام من أساسه، لا بإصلاحات تدريجية. التغيير الشامل أو لا شيء."},
+      {l:18, text:"القومية: الشعور القوي بالانتماء لمجموعة تشترك في اللغة والتاريخ والأرض، والمطالبة بأن تحكم نفسها بدولة مستقلة تعبر عنها."},
+      {l:19, text:"الرأسمالية: النظام القائم على الملكية الخاصة والسوق الحر والمنافسة. دور الدولة يقتصر على المراقبة وضمان قواعد اللعبة."},
+      {l:20, text:"الاشتراكية: تملك الدولة لوسائل الإنتاج وتوزيع الثروة على الجميع بشكل متقارب. الهدف تقليل الفوارق الطبقية الحادة."},
+      {l:21, text:"الليبرالية: فلسفة تقدّس الحرية الفردية — حرية التعبير والعمل والتملك — وترفض تدخل الدولة في حياة الفرد ما لم يؤذِ الآخرين."},
+      {l:22, text:"السيادة: قدرة الدولة على اتخاذ قراراتها بإرادة مستقلة داخل حدودها دون خضوع لإملاءات خارجية من دول أو منظمات أخرى."},
+      {l:23, text:"العقد الاجتماعي: نظرية تقول إن المواطنين تنازلوا طوعاً عن جزء من حريتهم للحكومة مقابل الأمن والخدمات. إذا أخلّت الحكومة انتهى العقد."},
+      {l:24, text:"الفيدرالية: توزيع السلطة بين حكومة مركزية وأقاليم. الأقاليم تدير شؤونها الداخلية كالتعليم والصحة، والمركز يدير الجيش والمالية الخارجية."},
+      {l:25, text:"التكنوقراط: نظام يُسلَّم فيه كل منصب لأصحاب الاختصاص العلمي — الطبيب للصحة، المهندس للإعمار — بدلاً من السياسيين المحترفين."},
+      {l:30, text:"خلاصة: السياسة ليست أخباراً وصراعات فقط. هي نظام يُحدد كيف تُوزَّع الموارد وتُتخذ القرارات. فهمها يجعلك مواطناً أكثر وعياً."},
+    ]
+  },
+
+  economy: {
+    name:"الاقتصاد", icon:"💰",
+    data:[
+      {l:16, text:"ضريبة القيمة المضافة (VAT): تُفرض على الفرق بين تكلفة الإنتاج وسعر البيع النهائي. تطبّقها أغلب دول العالم لزيادة إيرادات الدولة."},
+      {l:17, text:"الاكتفاء الذاتي: اعتماد الدولة على إنتاجها الداخلي من غذاء ودواء وصناعة. يُقلّل التبعية الخارجية ويحمي الأمن الاقتصادي الوطني."},
+      {l:18, text:"ميزان المدفوعات: سجل شامل لكل المعاملات المالية بين الدولة والعالم. صادرات أكثر من واردات = فائض. العكس = عجز."},
+      {l:19, text:"القرض الحسن: مبلغ يُعطى للمحتاج دون فائدة أو زيادة. ليس فقط عملاً دينياً بل أداة اقتصادية تُعزز التضامن وتُقلّل الفقر."},
+      {l:20, text:"البورصة: سوق منظّم لبيع وشراء أسهم الشركات. ربح الشركة يرفع سعر سهمها وخسارتها تخفضه. استثمار طويل المدى أأمن من المضاربة."},
+      {l:21, text:"التنويع الاقتصادي: عدم الاعتماد على مورد واحد فقط كالنفط. تنويع الدخل عبر الزراعة والصناعة والسياحة يحمي الاقتصاد من الصدمات."},
+      {l:22, text:"التضخم الجامح (Hyperinflation): ارتفاع الأسعار بوتيرة جنونية حتى تفقد العملة قيمتها خلال ساعات. من أشد الأزمات الاقتصادية تدميراً."},
+      {l:23, text:"الركود الاقتصادي (Recession): توقف عجلة السوق — الناس لا تشتري والإنتاج يتراجع. الحل: تحفيز حكومي عبر تسهيل الائتمان وتخفيض الضرائب."},
+      {l:24, text:"الخصخصة: تحويل المؤسسات من ملكية الدولة للقطاع الخاص. يُفترض أنها تزيد الكفاءة لأن الشركات الخاصة تُحاسَب على كل فلس."},
+      {l:25, text:"الاحتكار (Monopoly): سيطرة شركة واحدة على السوق بالكامل وتحكمها بالأسعار. تسنّ الدول قوانين مكافحة الاحتكار لحماية المستهلك والمنافسة."},
+      {l:30, text:"خلاصة: فهم مفاهيم التضخم والاستثمار والسيولة والبورصة يجعلك قادراً على حماية مالك وتنميته بدلاً من أن تكون ضحية قرارات الآخرين."},
+    ]
+  },
+
+  proverb: {
+    name:"الأمثال الشعبية", icon:"🌾",
+    data:[
+      {l:16, text:"«إلي بيه طبع ما يجوزه» — يُضرب لصعوبة تغيير الطباع المتجذّرة. الشخص الذي اعتاد طبعاً معيناً منذ الصغر يصعب عليه تغييره."},
+      {l:17, text:"«شِبيج يا نعلة من حما تعلة» — يُضرب للشخص الذي يتغير حاله ويتعجرف ويتكبر بمجرد نعمة صغيرة أو منصب بسيط حصل عليه."},
+      {l:18, text:"«المايعرف للتدبير حنطته تاكل شعيره» — يُضرب لمن لا يُحسن التخطيط والتدبير. غياب التخطيط يجعل الأشياء الأغلى تُهدر على الأرخص."},
+      {l:19, text:"«من قلّت تدابيره صار حنطته بشعيره» — نسخة أخرى للمثل السابق تأكيداً: قلة التدبير تُفضي لتبديد الثروة وقلب الأولويات رأساً على عقب."},
+      {l:20, text:"«إلي يحب اللؤلؤ يغطس بالبحر» — يُضرب لمن يريد الوصول للأهداف الكبيرة، عليه تحمّل مشقة الطريق ومخاطره بدل انتظار النتائج دون جهد."},
+      {l:21, text:"«إلي ما يعرف التدبير حنطته تاكل شعيره» — تكرار متعمد للمثل كـ«قانون» ثابت: التخطيط قبل التنفيذ ليس اختياراً بل ضرورة للنجاح."},
+      {l:22, text:"«نارهم تاكل حطبهم» — يُضرب للجماعة التي تتصارع فيما بينها فتكون الخسارة مشتركة بينهم جميعاً. الداخلي يُهلك قبل الخارجي."},
+      {l:23, text:"«صاحب بالين كذّاب» — يُضرب لمن يُفرّق اهتمامه بين أشياء كثيرة في وقت واحد. التركيز على هدف واحد يضمن النجاح فيه."},
+      {l:24, text:"«إلي ما يعرف الصقر يشويه» — يُضرب لمن يعامل الأشياء الثمينة بجهل ويُسيء استخدامها. قيمة الأشياء تظهر عند من يعرفها."},
+      {l:25, text:"«آمن البزون على شحم» — يُضرب لمن يضع الأمانة عند من يطمع بها. البزون (القط) لا يُؤتمن على الشحم لأن طبيعته تدفعه لأكله."},
+      {l:30, text:"«اليتعب يلعب» — من يتعب ويجتهد ويصبر يستحق أن يرتاح ويستمتع بنتائج جهده. التعب اليوم هو الراحة والفرح غداً."},
+    ]
+  },
+
+  terms: {
+    name:"المصطلحات التقنية", icon:"🔤",
+    data:[
+      {l:16, text:"Firewall (جدار الحماية): برنامج يمنع الاختراقات القادمة عبر الإنترنت بمراقبة كل البيانات الداخلة والخارجة وحجب ما يراه مشبوهاً."},
+      {l:17, text:"Cookies (ملفات تعريف الارتباط): ملفات صغيرة تُخزّنها المواقع في متصفحك. تُعرّفك للموقع في كل زيارة وتحفظ إعداداتك وكلمة مرورك."},
+      {l:18, text:"Malware (البرمجيات الخبيثة): مصطلح شامل للفيروسات وبرامج التجسس وبرامج الفدية. هدفها الأذى — تعطيل الجهاز أو سرقة بياناتك."},
+      {l:19, text:"Streaming (البث): تشغيل الفيديو أو الصوت فوراً عبر الإنترنت دون تحميل الملف أولاً. يوتيوب ونتفليكس وسبوتيفاي تعتمد على هذه التقنية."},
+      {l:20, text:"Domain Name (اسم النطاق): عنوان موقعك الذي يكتبه الناس في المتصفح مثل google.com. يترجم إلى IP Address داخلياً."},
+      {l:21, text:"IP Address (عنوان الإنترنت): رقم فريد يُعرّف جهازك على الشبكة. كل جهاز متصل بالإنترنت له IP — هو هويته الرقمية."},
+      {l:22, text:"Cloud Computing (الحوسبة السحابية): تشغيل البرامج وتخزين الملفات على خوادم الإنترنت بدل حاسوبك. أمثلة: جوجل درايف، iCloud، Dropbox."},
+      {l:23, text:"SEO (تحسين محركات البحث): مجموعة تقنيات تجعل موقعك يظهر في أعلى نتائج جوجل عضوياً دون إعلانات مدفوعة. أهم مهارة للمواقع."},
+      {l:24, text:"Malware / Spyware: برامج التجسس تعمل سراً في الخلفية وترسل بياناتك لجهات خارجية. تُثبَّت غالباً عبر تطبيقات مجهولة المصدر."},
+      {l:25, text:"Open Source (المصدر المفتوح): برمجيات كودها متاح للجميع للاطلاع والتعديل والتطوير. أندرويد، لينكس، وفايرفوكس من أبرز أمثلتها."},
+      {l:30, text:"HTTPS (بروتوكول النقل الآمن): القفل الأخضر في شريط العنوان. يعني أن الاتصال بين متصفحك والموقع مشفّر ولا يمكن لأحد اعتراضه."},
+    ]
+  }
+};
+
+// ══════════════════════════════════
+// QUIZ QUESTIONS
+// ══════════════════════════════════
+const QQ=[
+  {t:'quran',   l:16, q:"ما عناصر أدب الدعاء الثلاثة في الآية ١٦ من آل عمران؟",            ops:["الصلاة والزكاة والصيام","الاعتراف بالإيمان وطلب المغفرة والخوف من النار","الصبر والشكر والتوبة","التوكل والدعاء والصوم"],a:1,ex:"الآية تصف المتقين بثلاثة: الاعتراف بالإيمان، طلب المغفرة، والخوف من النار."},
+  {t:'quran',   l:17, q:"كم صفة ذكرها الله لأهل الجنة في آل عمران ١٧؟",                   ops:["ثلاث","أربع","خمس","سبع"],a:2,ex:"الصابرين والصادقين والقانتين والمنفقين والمستغفرين بالأسحار — خمس صفات."},
+  {t:'quran',   l:18, q:"من الذين شهدوا بالتوحيد في آل عمران ١٨؟",                         ops:["الأنبياء فقط","الله والملائكة وأولو العلم","المؤمنون والأنبياء","الرسل فقط"],a:1,ex:"شهادة الله لنفسه، والملائكة، وأولو العلم — ثلاثة شهداء عظماء."},
+  {t:'quran',   l:22, q:"ما معنى «حبط الأعمال»؟",                                          ops:["تضاعف الثواب","ضياع الأعمال وعدم الانتفاع بها","تأجيل الحساب","نقل الثواب لغيره"],a:1,ex:"حبط الأعمال يعني ضياعها وعدم الانتفاع بها يوم القيامة."},
+  {t:'quran',   l:25, q:"ما وصف العدل في آية الحساب ٢٥ من آل عمران؟",                     ops:["الله يغفر للجميع","كل نفس تأخذ حقها بالتمام لا زيادة ولا نقصان","الأنبياء يأخذون أكثر","الأعمال الصغيرة تُحذف"],a:1,ex:"«وفيت كل نفس ما كسبت وهم لا يظلمون» — عدل تام مطلق."},
+  {t:'fiqh',    l:16, q:"ما حكم استعمال أواني الذهب والفضة في الأكل والشرب؟",              ops:["مكروه","مباح عند الضرورة","حرام","مستحب للضيافة"],a:2,ex:"يحرم استعمالها في الأكل والشرب، والأحوط لزوماً عدم استعمالها في الوضوء أيضاً."},
+  {t:'fiqh',    l:17, q:"ما أسباب وجوب غسل الجنابة؟",                                     ops:["خروج المني فقط","الجماع فقط","خروج المني أو الجماع ولو بدون مني","النوم الطويل"],a:2,ex:"سببان فقط: خروج المني، والجماع ولو بدون خروج مني."},
+  {t:'fiqh',    l:18, q:"ما الترتيب الصحيح لغسل الجنابة الترتيبي؟",                       ops:["الأيسر ثم الأيمن ثم الرأس","الرأس والرقبة ثم الأيمن ثم الأيسر","الأيمن ثم الأيسر ثم الرأس","الرأس ثم الأيسر ثم الأيمن"],a:1,ex:"أولاً الرأس والرقبة، ثانياً الجانب الأيمن، ثالثاً الجانب الأيسر."},
+  {t:'fiqh',    l:24, q:"ما الذي يُعدّ حائلاً يمنع صحة الوضوء؟",                          ops:["الشعر الطبيعي","بقايا الصابون","الصبغ أو المناكير الذي يمنع وصول الماء للجلد","الجلد الجاف"],a:2,ex:"الحائل = كل ما يمنع وصول الماء مباشرة للجلد. يجب إزالته قبل الوضوء."},
+  {t:'fiqh',    l:25, q:"ما الذي يُبطل الوضوء؟",                                           ops:["الأكل والشرب","النوم الغالب على السمع والبصر","المشي الطويل","التحدث كثيراً"],a:1,ex:"نواقض الوضوء: البول، الغائط، الريح، النوم الغالب، الجنون، الإغماء."},
+  {t:'nahj',    l:16, q:"ما المعنى العميق لحكمة «تذل الأمور للمقادير حتى يكون الحتف في التدبير»؟",ops:["التخطيط الجيد يضمن النجاح","القدر قد يجري بعكس التخطيط ليُذكّر أن التدبير بيد الله","يجب ترك التخطيط كلياً","الحظ أهم من الإرادة"],a:1,ex:"مهما دبّر الإنسان فالقدر فوق كل تدبير — التواضع أمام إرادة الله."},
+  {t:'nahj',    l:19, q:"ما مضمون حكمة «من طلب شيئاً ناله أو بعضه»؟",                    ops:["النجاح مضمون للجميع","السعي الصادق يؤدي لنتيجة ولو جزئية","الطلب مضيعة للوقت","الحظ هو العامل الرئيسي"],a:1,ex:"السعي الصادق لا يذهب هباءً — إما تصل للهدف كاملاً أو تنال منه شيئاً."},
+  {t:'nahj',    l:20, q:"ما التوازن الذي تدعو إليه الحكمة ٢٠ في نهج البلاغة؟",            ops:["بين العبادة والعمل","الصمت عن الحق مذموم والكلام بجهل مذموم","بين الدنيا والآخرة","بين الشدة واللين"],a:1,ex:"لا خير في الصمت عن الحق، ولا خير في الكلام بجهل. الصواب: تحدّث بعلم."},
+  {t:'nahj',    l:21, q:"ما الدرس من حكمة «الفرصة تمر مر السحاب»؟",                      ops:["يجب التريث دائماً","الفرص لا تتكرر — انتهزها بسرعة ولا تتردد","الخوف يحمي من الأخطاء","التأمل أفضل من التسرع"],a:1,ex:"الفرصة لا تنتظر. الهيبة والخجل الزائدان يُضيّعان فرص الخير."},
+  {t:'nahj',    l:23, q:"ما تعليم حكمة «من أبطأ به عمله لم يسرع به نسبه»؟",              ops:["يجب الاعتزاز بالنسب الشريف","عملك وإنجازك هو الذي يُقدّمك لا اسم عائلتك","النسب مهم في المجتمع","الجميع يُحكم عليهم بالنسب"],a:1,ex:"الميزان هو الفعل والعمل، لا اسم العائلة أو قوة العشيرة."},
+  {t:'computer',l:16, q:"ما وظيفة برامج التعريفات (Drivers)؟",                             ops:["تسريع الإنترنت","تعريف الويندوز على قطع الحاسبة كالصوت والشاشة","حماية من الفيروسات","تنظيف القرص الصلب"],a:1,ex:"التعريفات هي الجسر بين الويندوز وقطع الحاسبة. بدونها لا تعمل القطع."},
+  {t:'computer',l:18, q:"ما وظيفة اختصار Ctrl+Z؟",                                        ops:["حفظ الملف","نسخ المحتوى","التراجع عن آخر خطوة","قفل الشاشة"],a:2,ex:"Ctrl+Z هو اختصار Undo — يتراجع عن آخر إجراء قمت به."},
+  {t:'computer',l:22, q:"لماذا لا تُخزّن ملفاتك على سطح المكتب؟",                        ops:["لأنه يبطئ الحاسبة فقط","لأن إعادة تثبيت الويندوز تُضيّع ملفاته","لأنه يستهلك مساحة أكبر","لأنه يسبب فيروسات"],a:1,ex:"سطح المكتب على القرص C. إذا أُعيد تثبيت الويندوز تضيع كل ملفاته."},
+  {t:'phone',   l:17, q:"ما الذي يقيسه معدل التحديث (Refresh Rate) بالهيرتز؟",             ops:["سرعة المعالج","عدد مرات تحديث الصورة على الشاشة في الثانية","دقة الكاميرا","قوة إشارة الواي فاي"],a:1,ex:"Refresh Rate يقيس كم مرة تُحدَّث الصورة في الثانية — كلما زاد كانت الحركة أسلس."},
+  {t:'phone',   l:20, q:"ما الفائدة الأساسية من تفعيل النسخ الاحتياطي (Backup)؟",         ops:["تسريع الموبايل","ضمان استرجاع البيانات إذا ضاع الجهاز أو تعطل","توفير الذاكرة","تقليل استهلاك الإنترنت"],a:1,ex:"Backup يضمن عدم فقدان بياناتك — تُسترجع في دقائق إذا ضاع الجهاز أو تعطل."},
+  {t:'phone',   l:25, q:"لماذا يوفر Dark Mode الشحن في أجهزة OLED؟",                      ops:["لأنه يوقف الإنترنت","لأن OLED لا تُضيء البكسلات السوداء فتوفر طاقة","لأنه يغلق تطبيقات الخلفية","لأنه يقلل سطوع الشاشة فقط"],a:1,ex:"في OLED البكسل الأسود = لا استهلاك للطاقة. لذا Dark Mode يوفر ما يصل لـ 30%."},
+  {t:'politics',l:16, q:"ما تعريف الأرستقراطية؟",                                          ops:["حكم الشعب لنفسه","السلطة بيد طبقة محددة كالأغنياء أو أصحاب النفوذ","حكم رجل دين","نظام انتخابي"],a:1,ex:"الأرستقراطية: السلطة بيد طبقة معينة — الأغنياء أو النبلاء — لا بيد الشعب."},
+  {t:'politics',l:19, q:"ما الفرق الجوهري بين الرأسمالية والاشتراكية؟",                   ops:["الرأسمالية دينية والاشتراكية علمانية","الرأسمالية ملكية خاصة وسوق حر، الاشتراكية ملكية دولة وتوزيع منظم","لا فرق في النتائج","الرأسمالية للغرب والاشتراكية للشرق"],a:1,ex:"الرأسمالية: ملكية خاصة ومنافسة حرة. الاشتراكية: الدولة تملك وتوزع بالتساوي."},
+  {t:'politics',l:23, q:"ما المقصود بـ«العقد الاجتماعي»؟",                               ops:["عقود العمل بين الموظفين والدولة","تنازل المواطنين عن جزء من حريتهم للحكومة مقابل الأمن والخدمات","معاهدات بين الدول","مبدأ الدستور المكتوب"],a:1,ex:"نظرية تقول إن المواطنين تنازلوا طوعاً عن جزء من حريتهم مقابل الأمن والخدمات."},
+  {t:'economy', l:16, q:"على ماذا تُفرض ضريبة القيمة المضافة (VAT)؟",                     ops:["على دخل الأفراد","على الفرق بين تكلفة الإنتاج وسعر البيع","على الأراضي فقط","على الواردات فقط"],a:1,ex:"VAT تُفرض على الفرق بين تكلفة الإنتاج وسعر البيع النهائي للمستهلك."},
+  {t:'economy', l:19, q:"ما مميّز القرض الحسن عن القرض المصرفي العادي؟",                  ops:["القرض الحسن أكبر مبلغاً","القرض الحسن بدون فائدة","القرض الحسن من الدولة فقط","القرض الحسن مضمون بعقار"],a:1,ex:"القرض الحسن يُعطى للمحتاج دون طلب أي فائدة أو زيادة — مبدأ تضامني إنساني."},
+  {t:'economy', l:22, q:"ما خطورة التضخم الجامح (Hyperinflation)؟",                      ops:["ارتفاع طفيف في الأسعار","انخفاض في قيمة العملة بشكل تدريجي","الأسعار ترتفع بجنون وتفقد العملة قيمتها خلال ساعات","زيادة في الإنتاج"],a:2,ex:"التضخم الجامح يُدمّر الاقتصاد — العملة تفقد قيمتها بسرعة هائلة."},
+  {t:'economy', l:25, q:"لماذا تسنّ الدول قوانين مكافحة الاحتكار؟",                      ops:["لزيادة الضرائب","لحماية المستهلك والمنافسة من سيطرة شركة واحدة","لدعم الشركات الكبرى","لتنظيم الاستيراد"],a:1,ex:"الاحتكار يُمكّن شركة واحدة من التحكم بالأسعار — القوانين تحمي المستهلك."},
+  {t:'proverb', l:16, q:"بم يُضرب مثل «إلي بيه طبع ما يجوزه»؟",                          ops:["للشخص الكريم","لصعوبة تغيير الطباع المتجذّرة","للشخص المتعلم","للشخص المتسرع"],a:1,ex:"الطباع المتجذّرة منذ الصغر يصعب تغييرها — هذا المثل يُعبّر عن هذا الواقع."},
+  {t:'proverb', l:21, q:"«إلي ما يعرف التدبير حنطته تاكل شعيره» — ما مضمون هذا المثل؟", ops:["الاجتهاد يُفضي للنجاح","غياب التخطيط يُفضي لتبديد الموارد","الصبر مفتاح الفرج","الحظ أهم من العمل"],a:1,ex:"غياب التدبير والتخطيط يجعل الأشياء الثمينة تُهدر على ما هو أرخص."},
+  {t:'terms',   l:16, q:"ما وظيفة الـ Firewall (جدار الحماية)؟",                          ops:["تسريع الحاسبة","حماية الجهاز من الاختراقات القادمة عبر الإنترنت","تنظيم الملفات","تحسين جودة الصوت"],a:1,ex:"الـ Firewall يراقب كل البيانات الداخلة والخارجة ويحجب ما يراه خطراً."},
+  {t:'terms',   l:19, q:"ما تقنية الـ Streaming (البث)؟",                                 ops:["تحميل الملف أولاً ثم تشغيله","تشغيل المحتوى مباشرة عبر الإنترنت دون تحميل كامل","مشاركة الملفات بالبلوتوث","ضغط الملفات"],a:1,ex:"الـ Streaming يُشغّل المحتوى فوراً دون الانتظار لتحميله بالكامل أولاً."},
+  {t:'terms',   l:22, q:"ما المقصود بالحوسبة السحابية (Cloud Computing)؟",               ops:["تبريد الخوادم بالغيوم","تشغيل البرامج وخزن الملفات على الإنترنت بدل الحاسوب المحلي","اتصال الأجهزة لاسلكياً","تسريع المعالج"],a:1,ex:"Cloud Computing = خزن وتشغيل على الإنترنت. أمثلة: جوجل درايف، iCloud."},
+  {t:'terms',   l:30, q:"ماذا يعني وجود HTTPS (القفل الأخضر) في عنوان الموقع؟",          ops:["الموقع مشهور وموثوق تجارياً","الاتصال مشفّر والبيانات المتبادلة آمنة","الموقع سريع التحميل","الموقع تابع للحكومة"],a:1,ex:"HTTPS يعني التشفير الكامل بين متصفحك والموقع — لا أحد يستطيع اعتراض بياناتك."},
+];
+
+// ══════════════════════════════════
+// NAV & SCREENS
+// ══════════════════════════════════
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s-'+id).classList.add('active');window.scrollTo(0,0);}
+function go_home(){show('home');set_nv('home');}
+function sw(name){if(name==='home'){go_home();}else{show(name);set_nv(name);}}
+function set_nv(k){document.querySelectorAll('.nv').forEach(n=>n.classList.remove('on'));const m={home:'nv-home',quran:'nv-quran',fiqh:'nv-fiqh',quiz:'nv-quiz',search:'nv-search'};if(m[k])document.getElementById(m[k]).classList.add('on');}
+
+// ══════════════════════════════════
+// OPEN TOPIC — shows ONLY this topic's content
+// ══════════════════════════════════
+function open_topic(key){
+  const topic = TOPICS[key];
+  document.getElementById('t-title').textContent = topic.icon + ' ' + topic.name;
+  document.getElementById('t-sub').textContent = topic.data.length + ' درساً';
+
+  document.getElementById('t-cards').innerHTML = topic.data.map((item, i) => {
+    let inner = '';
+    if (item.verse) {
+      inner = `<span class="verse">${item.verse}</span><span class="ref">${item.ref}</span><div class="body-text">${item.text}</div>`;
+    } else {
+      inner = `<div class="body-text">${item.text}</div>`;
+    }
+    return `<div class="content-card" style="animation-delay:${i*.04}s">
+      <div class="lesson-pill">الدرس ${item.l}</div>
+      ${inner}
+    </div>`;
+  }).join('');
+
+  show('topic');
+  set_nv(key);
+}
+
+// ══════════════════════════════════
+// QUIZ
+// ══════════════════════════════════
+function go_quiz(){
+  show('quiz'); set_nv('quiz');
+  const topicOpts = Object.entries(TOPICS).map(([k,v])=>`<option value="${k}">${v.icon} ${v.name}</option>`).join('');
+  document.getElementById('qwrap').innerHTML = `
+    <div class="setup-card">
+      <div class="setup-h">🎯 الاختبار الشامل</div>
+      <div class="frow"><label>الموضوع</label>
+        <select id="q-t"><option value="all">جميع المواضيع</option>${topicOpts}</select></div>
+      <div class="frow"><label>عدد الأسئلة</label>
+        <select id="q-n"><option value="5">5 أسئلة</option><option value="10" selected>10 أسئلة</option><option value="20">20 سؤال</option><option value="all">الكل</option></select></div>
+      <button class="btn-go" onclick="start_quiz()">ابدأ الاختبار ◄</button>
+    </div>`;
+}
+
+let qQ=[],qI=0,qS=0,qA=false;
+const LL=['أ','ب','ج','د'];
+const TN={quran:'القرآن',fiqh:'الفقه',nahj:'نهج البلاغة',computer:'الحاسوب',phone:'الهاتف',politics:'السياسة',economy:'الاقتصاد',proverb:'الأمثال',terms:'المصطلحات'};
+
+function start_quiz(){
+  const tf=document.getElementById('q-t').value, nf=document.getElementById('q-n').value;
+  let pool=QQ.filter(q=>tf==='all'||q.t===tf).sort(()=>Math.random()-.5);
+  if(!pool.length){document.getElementById('qwrap').innerHTML='<div style="text-align:center;padding:40px;color:#505068;">لا توجد أسئلة.</div>';return;}
+  const n=nf==='all'?pool.length:Math.min(+nf,pool.length);
+  qQ=pool.slice(0,n);qI=0;qS=0;qA=false;render_q();
+}
+
+function render_q(){
+  const q=qQ[qI],p=(qI/qQ.length)*100;
+  document.getElementById('qwrap').innerHTML=`
+    <div class="prog-row"><span class="prog-lbl">سؤال ${qI+1} / ${qQ.length}</span><span class="prog-pts">النقاط: ${qS}</span></div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${p}%"></div></div>
+    <div class="qtag">${TN[q.t]} · درس ${q.l}</div>
+    <div class="qbox">${q.q}</div>
+    <div class="opts">${q.ops.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})"><span class="ol">${LL[i]}</span>${o}</button>`).join('')}</div>
+    <div id="exp"></div>
+    <button class="btn-nx" id="bnx" style="display:none" onclick="next_q()">${qI+1<qQ.length?'السؤال التالي ◄':'النتيجة 🏆'}</button>`;
+}
+
+function pick(c){
+  if(qA)return;qA=true;
+  const q=qQ[qI];
+  q.ops.forEach((_,i)=>{const b=document.getElementById('o'+i);b.disabled=true;if(i===q.a)b.classList.add('ok');else if(i===c)b.classList.add('no');});
+  if(c===q.a)qS++;
+  document.getElementById('exp').innerHTML=`<div class="expbox"><strong>${c===q.a?'✅ صحيح!':'❌ خطأ'}</strong><br><br>${q.ex}</div>`;
+  document.getElementById('bnx').style.display='block';
+}
+
+function next_q(){qI++;qA=false;if(qI>=qQ.length)show_res();else render_q();}
+
+function show_res(){
+  const p=Math.round(qS/qQ.length*100),w=qQ.length-qS;
+  const G=[[90,'ممتاز 🌟','نتيجة رائعة!'],[75,'جيد جداً 👏','أداء قوي!'],[60,'جيد 📚','راجع الدروس.'],[0,'يحتاج مراجعة 🔄','راجع وأعد الاختبار.']];
+  const [,g,m]=G.find(([mn])=>p>=mn);
+  document.getElementById('qwrap').innerHTML=`
+    <div class="rswrap">
+      <div class="rsring"><div class="rspct">${p}%</div><div class="rsof">${qS}/${qQ.length}</div></div>
+      <div class="rsgrade">${g}</div><div class="rsmsg">${m}</div>
+      <div class="rsrow">
+        <div class="rsbox"><div class="rsn cg">${qS}</div><div class="rsl">صحيحة</div></div>
+        <div class="rsbox"><div class="rsn cr">${w}</div><div class="rsl">خاطئة</div></div>
+        <div class="rsbox"><div class="rsn cb">${qQ.length}</div><div class="rsl">الكل</div></div>
+      </div>
+      <div class="rsbts">
+        <button class="btn-go" onclick="go_quiz()">🔄 إعادة الاختبار</button>
+        <button class="btn-out" onclick="go_home()">📚 الرئيسية</button>
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════
+// SEARCH
+// ══════════════════════════════════
+function do_search(q){
+  const r=document.getElementById('sres');
+  if(!q.trim()){r.innerHTML='<div class="empty">اكتب كلمة للبحث</div>';return;}
+  const hits=[];
+  Object.entries(TOPICS).forEach(([key,topic])=>{
+    topic.data.forEach(item=>{
+      const full=(item.verse||'')+' '+item.text+(item.ref||'');
+      if(full.includes(q)){
+        const i=full.indexOf(q),s=full.substring(Math.max(0,i-20),i+60);
+        hits.push({key,icon:topic.icon,name:topic.name,l:item.l,snip:s});
+      }
+    });
+  });
+  if(!hits.length){r.innerHTML=`<div class="empty">لا نتائج لـ «${q}»</div>`;return;}
+  r.innerHTML=hits.map(h=>`
+    <div class="sitem" onclick="open_topic('${h.key}')">
+      <div class="si-title">${h.icon} ${h.name} — درس ${h.l}</div>
+      <div class="si-text">...${h.snip}...</div>
+      <div class="si-tag">درس ${h.l}</div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
